@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-jost: 'Jost', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Elegant thin selection */
+  ::selection {
+    @apply bg-ink text-white;
+  }
+}
+
+@layer components {
+  /* Section title used across Bridals / Formals / New In */
+  .section-title {
+    @apply text-center font-sans text-[13px] md:text-sm tracking-brand text-ink uppercase;
+  }
+
+  /* Small pill / rectangular dark button (SHOP NOW, VIEW ALL, SUBSCRIBE) */
+  .btn-ink {
+    @apply inline-flex items-center justify-center bg-ink text-white text-[11px] md:text-xs
+           tracking-wide3 uppercase px-9 py-3.5 transition-colors duration-300 hover:bg-charcoal;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-ink text-ink text-[11px]
+           tracking-wide3 uppercase px-9 py-3.5 transition-colors duration-300 hover:bg-ink hover:text-white;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for the horizontal product slider */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
